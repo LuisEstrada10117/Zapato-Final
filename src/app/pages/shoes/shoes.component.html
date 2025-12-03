@@ -1,0 +1,73 @@
+<app-menu></app-menu>
+
+<section class="page">
+  <h1>ZAPATOS</h1>
+  <p>Completa los datos y envía. Todos los cambios se guardan en el backend.</p>
+
+  <form class="shoe-form" [formGroup]="shoeForm" (ngSubmit)="submitShoe()">
+    <div class="fields">
+      <label>Modelo <input formControlName="modelo" /></label>
+      <label>Precio <input type="number" step="0.01" formControlName="precio" /></label>
+      <label>Talla <input type="number" formControlName="talla" /></label>
+      
+      <label class="full">
+        Marca (opcional)
+        <select formControlName="marcaId">
+          <option [ngValue]="null">Sin asignar</option>
+          @for (brand of brands(); track brand.idMarca) {
+            <option [ngValue]="brand.idMarca">{{ brand.nombre }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <div class="buttons">
+      <button type="submit" [disabled]="isSubmitting()">
+        {{ editingId() ? 'Actualizar' : 'Agregar' }}
+      </button>
+      @if (editingId()) {
+        <button type="button" (click)="cancelEdit()">Cancelar</button>
+      }
+    </div>
+  </form>
+
+  <div class="toolbar">
+    <strong>Listado de zapatos</strong>
+    <button type="button" (click)="loadShoes()" [disabled]="isLoading()">Recargar</button>
+  </div>
+
+  @if (feedback()) {
+    <p class="feedback">{{ feedback() }}</p>
+  }
+
+  @if (isLoading()) {
+    <p>Cargando...</p>
+  } @else if (shoes().length === 0) {
+    <p>No hay datos por ahora.</p>
+  } @else {
+    <ul class="list">
+      @for (shoe of shoes(); track shoe.idZapato) {
+        <li>
+          
+          <span class="main-info">
+            {{ shoe.modelo }} - Talla {{ shoe.talla }}
+          </span>
+          <span class="extra">
+            Precio: {{ shoe.precio | number: '1.2-2' }} | 
+            Marca: 
+            @if (shoe.marca) {
+              {{ shoe.marca.nombre }}
+            } @else {
+              Sin asignar
+            }
+          </span>
+          <div class="item-buttons">
+            <button type="button" (click)="editShoe(shoe)">Editar</button>
+            <button type="button" class="delete" (click)="deleteShoe(shoe.idZapato)">Eliminar</button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>
+

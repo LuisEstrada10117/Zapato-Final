@@ -1,0 +1,60 @@
+<app-menu></app-menu>
+
+<section class="contact">
+  <div class="contact__intro">
+    <p>Estamos aquí para ayudarte</p>
+    <h1>¿Tienes alguna consulta o sugerencia?</h1>
+    <p>
+      Tu opinión es muy valiosa para nosotros. Si necesitas asistencia técnica, 
+      tienes ideas para mejorar la plataforma o simplemente quieres compartir tu experiencia, 
+      no dudes en escribirnos. Nos comprometemos a responder en un plazo máximo de 48 horas.
+    </p>
+
+    <div class="info-cards">
+      <article>
+        <h3>Atención al Cliente</h3>
+        <p>contacto&#64;zapatomarca.com</p>
+        <p>+1 234 567 890</p>
+      </article>
+      <article>
+        <h3>Disponibilidad</h3>
+        <p>Lunes a Sábado</p>
+        <p>08:00 - 20:00</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="contact__form">
+    <h2>Envía tu mensaje</h2>
+    <form [formGroup]="contactForm" (ngSubmit)="submitForm()">
+      <label>
+        Nombre completo
+        <input type="text" formControlName="name" placeholder="Luis Estrada" />
+        @if (contactForm.controls.name.invalid && contactForm.controls.name.touched) {
+          <small>Este campo es obligatorio.</small>
+        }
+      </label>
+      <label>
+        Correo electrónico
+        <input type="email" formControlName="email" placeholder="@ejemplo.com" />
+        @if (contactForm.controls.email.invalid && contactForm.controls.email.touched) {
+          <small>Ingresa un correo válido.</small>
+        }
+      </label>
+      <label>
+        Mensaje
+        <textarea rows="4" formControlName="message" placeholder="Escribe tu mensaje aquí..."></textarea>
+        @if (contactForm.controls.message.invalid && contactForm.controls.message.touched) {
+          <small>Describe tu consulta (mínimo 10 caracteres).</small>
+        }
+      </label>
+
+      <button class="btn primary" type="submit">Enviar mensaje</button>
+
+      @if (submitted) {
+        <p class="success">¡Mensaje enviado exitosamente! Te contactaremos pronto.</p>
+      }
+    </form>
+  </div>
+</section>
+

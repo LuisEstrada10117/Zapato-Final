@@ -1,0 +1,8 @@
+{
+  "routes": {
+    "/": {},
+    "/brands": {},
+    "/contact": {},
+    "/shoes": {}
+  }
+}

@@ -1,0 +1,59 @@
+<app-menu></app-menu>
+
+<section class="page">
+  <h1>Marcas</h1>
+  <p>Gestiona las marcas de zapatos disponibles en tu catálogo.</p>
+
+  <form class="brand-form" [formGroup]="brandForm" (ngSubmit)="submitBrand()">
+    <div class="fields">
+      <label>Nombre de la marca <input formControlName="nombre" /></label>
+      <label>País de origen <input formControlName="paisOrigen" /></label>
+      <label>Año de fundación <input type="number" formControlName="anioFundacion" /></label>
+      <label class="full">Descripción <textarea formControlName="descripcion"></textarea></label>
+    </div>
+    <div class="buttons">
+      <button type="submit" [disabled]="isSubmitting()">
+        {{ editingId() ? 'Actualizar' : 'Agregar' }}
+      </button>
+      @if (editingId()) {
+        <button type="button" (click)="cancelEdit()">Cancelar</button>
+      }
+    </div>
+  </form>
+
+  <div class="toolbar">
+    <strong>Lista de marcas</strong>
+    <button type="button" (click)="loadBrands()" [disabled]="isLoading()">Recargar</button>
+  </div>
+
+  @if (feedback()) {
+    <p class="feedback">{{ feedback() }}</p>
+  }
+
+  @if (isLoading()) {
+    <p>Cargando...</p>
+  } @else if (brands().length === 0) {
+    <p>No hay marcas guardadas.</p>
+  } @else {
+    <ul class="list">
+      @for (brand of brands(); track brand.idMarca) {
+        <li>
+          <span class="main-info">{{ brand.nombre }}</span>
+          @if (brand.paisOrigen) {
+            <span class="extra">País: {{ brand.paisOrigen }}</span>
+          }
+          @if (brand.anioFundacion) {
+            <span class="extra">Año: {{ brand.anioFundacion }}</span>
+          }
+          @if (brand.descripcion) {
+            <span class="extra">{{ brand.descripcion }}</span>
+          }
+          <div class="item-buttons">
+            <button type="button" (click)="editBrand(brand)">Editar</button>
+            <button type="button" class="delete" (click)="deleteBrand(brand.idMarca)">Eliminar</button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>
